@@ -7,15 +7,17 @@ const app = express();
 // Middleware indispensable para que Express entienda JSON en las peticiones POST, PUT, etc.
 app.use(express.json()); 
 
+
+
 // Ruta raíz de bienvenida (esta es la que te responde cuando entras a http://localhost:3000/)
-/*
+
 app.get('/', (req, res) => {
     res.status(200).json({
         ok: true,
         message: 'API REST ejecutandose correctamente'
     });
 });
-*/
+
 
 //Ahora se srive toda la carpeta "public"
 app.use(express.static(path.join(__dirname, '..', 'public')))
