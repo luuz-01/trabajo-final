@@ -1,63 +1,88 @@
-const API = "http://localhost:3000/api/procesos";
+const API_DETALLE = "/api/procesos/detalle";
 
 const cuerpoTabla = document.getElementById("cuerpoTabla");
 const btnVerResultados = document.getElementById("btnVerResultados");
 
-function formatearFecha(fechaISO) {
-  if (!fechaISO) return "";
-  return String(fechaISO).split("T")[0];
+function escaparHTML(valor) {
+  return String(valor ?? "").replace(/[&<>"']/g, (caracter) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[caracter]);
 }
 
-function dibujarTabla(procesos) {
+function dibujarResultados(procesos) {
   if (!Array.isArray(procesos) || procesos.length === 0) {
     cuerpoTabla.innerHTML = `<tr><td colspan="8" class="text-center">No hay resultados para mostrar</td></tr>`;
     return;
   }
 
-  cuerpoTabla.innerHTML = "";
+  const filas = [];
 
-  procesos.forEach((p) => {
+  for (const p of procesos) {
     const badgeEstado =
       p.estado === "Habilitado"
-        ? `<span class="badge bg-success">${p.estado}</span>`
-        : `<span class="badge bg-secondary">${p.estado}</span>`;
+        ? `<span class="badge bg-success">${escaparHTML(p.estado)}</span>`
+        : `<span class="badge bg-secondary">${escaparHTML(p.estado)}</span>`;
 
-    cuerpoTabla.innerHTML += `
-      <tr>
-        <td>${p.idProcesos}</td>
-        <td>${p.nombreProceso}</td>
-        <td>${formatearFecha(p.fechaInicio)}</td>
-        <td>${formatearFecha(p.fechaFin)}</td>
-        <td>${p.anio}</td>
-        <td>${p.periodo}</td>
-        <td>${p.objetivo}</td>
-        <td>${badgeEstado}</td>
-      </tr>
-    `;
-  });
+    const totalVotos = Number(p.totalVotos || 0);
+    const candidatos = Array.isArray(p.candidatos) ? p.candidatos : [];
+
+    if (candidatos.length === 0) {
+      filas.push(`
+        <tr>
+          <td>${escaparHTML(p.idProcesos)}</td>
+          <td>${escaparHTML(p.nombreProceso)}</td>
+          <td>${escaparHTML(p.anio)}-${escaparHTML(p.periodo)}</td>
+          <td>${badgeEstado}</td>
+          <td colspan="4" class="text-muted">Sin candidatos registrados</td>
+        </tr>
+      `);
+      continue;
+    }
+
+    for (const c of candidatos) {
+      const votos = Number(c.votos || 0);
+      const porcentaje = totalVotos > 0 ? ((votos / totalVotos) * 100).toFixed(1) : "0.0";
+
+      filas.push(`
+        <tr>
+          <td>${escaparHTML(p.idProcesos)}</td>
+          <td>${escaparHTML(p.nombreProceso)}</td>
+          <td>${escaparHTML(p.anio)}-${escaparHTML(p.periodo)}</td>
+          <td>${badgeEstado}</td>
+          <td>${escaparHTML(c.nombreCompleto)}</td>
+          <td>${escaparHTML(c.slogan)}</td>
+          <td class="fw-bold">${votos}</td>
+          <td>${porcentaje}%</td>
+        </tr>
+      `);
+    }
+  }
+
+  cuerpoTabla.innerHTML = filas.join("");
 }
 
-async function cargarProcesos() {
+async function cargarResultados() {
   try {
     cuerpoTabla.innerHTML = `<tr><td colspan="8" class="text-center">Cargando resultados...</td></tr>`;
 
-    const respuesta = await fetch(API);
+    const respuesta = await fetch(API_DETALLE);
+    const resultado = await respuesta.json();
+
     if (!respuesta.ok) {
-      throw new Error(`Error HTTP: ${respuesta.status}`);
+      throw new Error(resultado.message || `Error HTTP: ${respuesta.status}`);
     }
 
-    const resultado = await respuesta.json();
-    // Soporta tanto { ok: true, data: [...] } como un arreglo directo [...]
     const lista = Array.isArray(resultado) ? resultado : resultado.data;
-
-    dibujarTabla(lista);
+    dibujarResultados(lista);
   } catch (e) {
-    console.error("Error al consultar la API:", e);
-    cuerpoTabla.innerHTML = `<tr><td colspan="8" class="text-center text-danger">Error: ${e.message}</td></tr>`;
+    console.error("Error al consultar resultados:", e);
+    cuerpoTabla.innerHTML = `<tr><td colspan="8" class="text-center text-danger">Error: ${escaparHTML(e.message)}</td></tr>`;
   }
 }
 
-btnVerResultados.addEventListener("click", cargarProcesos);
-
-// Carga automática al abrir la página
-cargarProcesos();
+btnVerResultados?.addEventListener("click", cargarResultados);
+cargarResultados();

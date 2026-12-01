@@ -8,7 +8,6 @@
   </head>
 
   <body>
-    <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
       <div class="container">
         <a class="navbar-brand fw-bold" href="index.html">SOLPERU</a>
@@ -43,34 +42,29 @@
       </div>
     </nav>
 
-    <!-- CONTENIDO SOLO LECTURA -->
     <div class="container py-4">
       <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 class="mb-0">Resultados de Procesos</h2>
+        <h2 class="mb-0">Resultados de Procesos de Elección</h2>
         <button type="button" id="btnVerResultados" class="btn btn-primary">
-          Ver resultados
+          Actualizar resultados
         </button>
       </div>
 
-      <!-- Tabla de solo visualización -->
       <div class="table-responsive">
         <table class="table table-striped table-hover align-middle">
           <thead class="table-dark">
             <tr>
-              <th>Id</th>
-              <th>Nombre del Proceso</th>
-              <th>Fecha Inicio</th>
-              <th>Fecha Fin</th>
-              <th>Año</th>
+              <th>Id Proceso</th>
+              <th>Proceso</th>
               <th>Periodo</th>
-              <th>Objetivo</th>
               <th>Estado</th>
+              <th>Candidato</th>
+              <th>Slogan</th>
+              <th>Votos</th>
+              <th>% del Proceso</th>
             </tr>
           </thead>
-
-          <tbody id="cuerpoTabla">
-            <!-- Aquí se mostrarán los datos -->
-          </tbody>
+          <tbody id="cuerpoTabla"></tbody>
         </table>
       </div>
     </div>

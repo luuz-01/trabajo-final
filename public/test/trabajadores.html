@@ -8,7 +8,6 @@
   </head>
 
   <body>
-    <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
       <div class="container">
         <a class="navbar-brand fw-bold" href="index.html">SOLPERU</a>
@@ -27,13 +26,13 @@
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
-              <a class="nav-link active" href="inicio.html">INICIO</a>
+              <a class="nav-link" href="inicio.html">INICIO</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="procesos.html">PROCESOS</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="trabajadores.html">TRABAJADORES</a>
+              <a class="nav-link active" href="trabajadores.html">TRABAJADORES</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="sufragio.html">SUFRAGIO</a>
@@ -43,16 +42,14 @@
       </div>
     </nav>
 
-    <!-- CONTENIDO SOLO LECTURA -->
     <div class="container py-4">
       <div class="d-flex justify-content-between align-items-center mb-3">
         <h2 class="mb-0">Trabajadores</h2>
-       <button type="button" id="btnVerResultados" class="btn btn-primary">
-          Ver resultados
-        </button> 
+        <button type="button" id="btnVerResultados" class="btn btn-primary">
+          Actualizar lista
+        </button>
       </div>
 
-      <!-- Tabla de solo visualización -->
       <section class="card mb-4" aria-labelledby="tituloNuevoTrabajador">
         <div class="card-body">
           <h3 id="tituloNuevoTrabajador" class="h5 mb-3">Registrar trabajador</h3>
@@ -127,9 +124,7 @@
             </tr>
           </thead>
 
-          <tbody id="cuerpoTabla">
-            <!-- Aquí se mostrarán los datos -->
-          </tbody>
+          <tbody id="cuerpoTabla"></tbody>
         </table>
       </div>
     </div>
